@@ -17,6 +17,6 @@ The following (incomplete) table shows the possible state transitions in regards
 
 ## Other remarks
 
-* <em>Undefined</em> means that we have not yet decided whether to trust or ignore the peer. No information is revealed to the peer while in this state. The peer cannot be linked/unlinked or ignored while in this state.
+* <em>Undefined</em> means that we have not yet decided whether to trust or ignore the peer. No information is revealed to the peer while in this state. The peer cannot be linked/unlinked or ignored while in this state. An <em>Undefined</em> peer refers to a peer that we know about for some reason, but has not trusted or ignored yet. It could be an address received from the XMPP roster, or an address communicated to us in another way.
 * <em>Trusted</em> means that we show our presence (and any other (future) "public" information related to ourselves) to this peer. Trusted peers can be either linked or unlinked, but they cannot be ignored.
 * <em>Ignored</em> means that the peer should be recorded as irrelevant for Pontarius purposes. The peer should generally not be visible in the user interface (however, we should allow for the possibility of inspecting ignored peers, as well as “unignoring” ignored peers).
