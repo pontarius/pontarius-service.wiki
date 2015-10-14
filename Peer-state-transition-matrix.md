@@ -11,7 +11,9 @@ The following (incomplete) table shows the possible state transitions in regards
 
 ## Notes
 
-1. It may also make sense to transition to <em>Trusted</em> here (making the action equivalent to <em>Peer Added</em>). Also, we could revert back to whatever the state was before the peer was ignored.
+<ol type="a">
+<li>It may also make sense to transition to <em>Trusted</em> here (making the action equivalent to <em>Peer Added</em>). Also, we could revert back to whatever the state was before the peer was ignored.</li>
+</ol>
 
 ## Other remarks
 
