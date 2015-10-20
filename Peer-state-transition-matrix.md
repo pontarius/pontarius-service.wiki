@@ -55,4 +55,4 @@ A more detailed and implementation-specific version of the above follows.
 
 ### Other remarks
 
-* Presence subscriptions should automatically - to the extent possible - go both ways.
+* Presence subscriptions towards linked peers should automatically - to the extent possible/feasible - go both ways. We should therefore probably try to use pre-approval, automatic presence subscriptions, and perhaps also other mechanisms, to try to make sure that users have presence subscriptions both from and to trusted peers.
