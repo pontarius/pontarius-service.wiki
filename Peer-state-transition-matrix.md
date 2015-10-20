@@ -1,22 +1,29 @@
 # Peer state-transition matrix
 
-The following (incomplete) table shows the possible state transitions in regards to peers. The columns represent (numbered) states, and the rows represent events. The cells show the new state, or a dash if the transition is not allowed. The cells also sometimes link to a note found below the table.
+## Domain
+
+The following table shows the possible state transitions in regards to peers. Note that the events and states represent the domain and what is meaningful to the user, rather than design-level information. The columns represent (numbered) states, and the rows represent events. The cells show the new state, or a dash if the transition is not allowed. The cells also sometimes link to a note found below the table.
 
 <table>
-<tr><th></th><th>1. Undefined</th><th>2. Trusted</th><th>3. Ignored</th></tr>
-<tr><td>Peer Added</td><td>2</td><td>-</td><td>2</td></tr>
-<tr><td>Peer Ignored</td><td>3</td><td>3</td><td>-</td></tr>
-<tr><td>Peer Unignored</td><td>- (a)</td><td>-</td><td>1 (a)</td></tr>
+<tr><th></th><th>1. Unknown</th><th>2. Unassigned (Unlinked)</th><th>3. Trusted (Linked)</th><th>4. Ignored</th></tr>
+<tr><td>Peer Discovered</td><td>1 (a)</td><td>-</td><td>-</td><td>-</td></tr>
+<tr><td>Peer Assigned</td><td>3 (b)</td><td>3</td><td>-</td><td>3</td></tr>
+<tr><td>Peer Ignored</td><td>4</td><td>4</td><td>4</td><td>-</td></tr>
+<tr><td>Peer Unignored</td><td>-</td><td>-</td><td>-</td><td>2</td></tr>
+<tr><td>Peer Removed</td><td>-</td><td>1 (c)</td><td>1 (c)</td><td>1 (c)</td></tr>
 </table>
 
-## Notes
+### Notes
 
 <ol type="a">
-<li>It may also make sense to transition to <em>Trusted</em> here (making the action equivalent to <em>Peer Added</em>). Also, we could revert back to whatever the state was before the peer was ignored.</li>
+<li>A peer can be discovered in several ways, such as through finding the peer in the XMPP roster, an incoming presence subscription, having the peer communicated to the given user in some other way, having the peer added without a contact, etc.</li>
+<li>Assigning an <em>Unknown</em> peer is the same as adding a peer and at the same time assigning the peer to a contact.</li>
+<li>Removing a peer should, in addition to having the peer being removed from the local roster, probably have as side-effects to cancel any presence subscriptions from the peer as well as removing the peer from the remote roster.</li>
 </ol>
 
-## Other remarks
+### Other remarks
 
-* <em>Undefined</em> means that we have not yet decided whether to trust or ignore the peer. No information is revealed to the peer while in this state. The peer cannot be linked/unlinked or ignored while in this state. An <em>Undefined</em> peer refers to a peer that we know about for some reason, but has not trusted or ignored yet. It could be an address received from the XMPP roster, or an address communicated to us in another way.
-* <em>Trusted</em> means that we show our presence (and any other (future) "public" information related to ourselves) to this peer. Trusted peers can be either linked or unlinked, but they cannot be ignored.
-* <em>Ignored</em> means that the peer should be recorded as irrelevant for Pontarius purposes. The peer should generally not be visible in the user interface (however, we should allow for the possibility of inspecting ignored peers, as well as “unignoring” ignored peers).
+* <em>Unknown</em> means that the system is unaware of the peer.
+* <em>Unassigned (Unlinked)</em> means that we have not yet decided whether to trust/link, or ignore, the peer. No information is revealed to the peer while the peer is in this state. The state applies to any peer that we know about for some reason, but has not assigned to a contact or ignore yet. It could be an address received from the XMPP roster, or an address communicated to us in another way.
+* <em>Trusted (Linked)</em> means that we show our presence and any other "public" information related to ourselves to this peer (public information could for instance be a desired alias). This is the only state in which we share "public" information with the peer. A peer being in this state will necessarily mean that the peer is assigned to a contact. This is the only state in which Pontarius will send and accept presence subscription requests on the user's behalf.
+* <em>Ignored</em> means that the peer should be considered irrelevant for Pontarius. However, incoming presence subscription requests from ignored peers should <em>not</em> be ignored. We should also not cancel outgoing subscription requests, at least not [willy-nillily](http://www.pilkipedia.co.uk/wiki/index.php/Dictionary_of_Karl_Pilkington). Ignored peers should generally not be visible in the user interface (however, we should allow for the possibility of inspecting ignored peers, as well as "unignoring" ignored peers).
