@@ -63,8 +63,8 @@ The table below shows what to do depending on if a peer is Present (To/From) or 
 
 <table>
 <tr><th></th><th>1. Unknown</th><th>2. Unlinked</th><th>3. Linked</th><th>4. Ignored</th></tr>
-<tr><td>Present (To/From)</td><td> 2. </td><td>-</td><td>-</td><td>-</td></tr>
-<tr><td>Not Present (From/None)</td><td> - </td> <td> 1. / 2. (a) </td><td> 1. / 3. (a)</td><td>-</td></tr>
+<tr><td>Present (To/From)</td><td>2</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><td>Not Present (From/None)</td><td>1</td> <td> 1. / 2. (a) </td><td> 1. / 3. (a)</td><td>4</td></tr>
 </table>
 a. The user should be presented with a choice to either 
 
