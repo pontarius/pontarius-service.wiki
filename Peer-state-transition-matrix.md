@@ -59,7 +59,7 @@ A more detailed and implementation-specific version of the above follows.
 
 ## Design: Local vs Remote roster
 
-The table below shows what to do depending on if a peer is Present (To/From) or Not Present (From/None). These states could only be updated through a roster push.
+The table below shows what to do depending on if a peer is Present (To/From) or Not Present (From/None). These states could only be updated through a roster push or the initial roster retrieval.
 
 <table>
 <tr><th></th><th>1. Unknown</th><th>2. Unlinked</th><th>3. Linked</th><th>4. Ignored</th></tr>
