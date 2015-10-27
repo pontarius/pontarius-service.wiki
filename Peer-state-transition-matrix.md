@@ -57,12 +57,18 @@ A more detailed and implementation-specific version of the above follows.
 
 * Presence subscriptions towards linked peers should automatically - to the extent possible/feasible - go both ways. We should therefore probably try to use pre-approval, automatic presence subscriptions, and perhaps also other mechanisms, to try to make sure that users have presence subscriptions both from and to trusted peers.
 
-## Design: Presence
+## Design: Local vs Remote roster
 
 The table below shows what to do depending on if a peer is Present (To/From) or Not Present (From/None). These states could only be updated through a roster push.
 
 <table>
 <tr><th></th><th>1. Unknown</th><th>2. Unlinked</th><th>3. Linked</th><th>4. Ignored</th></tr>
-<tr><td>Present (To/From)</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
-<tr><td>Not Present (From/None)</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+<tr><td>Present (To/From)</td><td> 2. </td><td>-</td><td>-</td><td>-</td></tr>
+<tr><td>Not Present (From/None)</td><td> - </td> <td> 1. / 2. (a) </td><td> 1. / 3. (a)</td><td>-</td></tr>
 </table>
+a. The user should be presented with a choice to either 
+
+  * re-add the remote peer
+  * remove the local peer
+  * ignore the peer for now
+
