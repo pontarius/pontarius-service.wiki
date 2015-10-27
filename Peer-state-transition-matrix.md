@@ -28,7 +28,7 @@ The following table shows the possible state transitions in regards to peers. No
 * <em>Trusted (Linked)</em> means that we show our presence and any other "public" information related to ourselves to this peer (public information could for instance be a desired alias). This is the only state in which we share "public" information with the peer. A peer being in this state will necessarily mean that the peer is assigned to a contact. This is the only state in which Pontarius will send and accept presence subscription requests on the user's behalf.
 * <em>Ignored</em> means that the peer should be considered irrelevant for Pontarius. However, incoming presence subscription requests from ignored peers should <em>not</em> be ignored. We should also not cancel outgoing subscription requests, at least not [willy-nillily](http://www.pilkipedia.co.uk/wiki/index.php/Dictionary_of_Karl_Pilkington). Ignored peers should generally not be visible in the user interface (however, we should allow for the possibility of inspecting ignored peers, as well as "unignoring" ignored peers).
 
-## Design
+## Design: [...]
 
 A more detailed and implementation-specific version of the above follows.
 
@@ -56,3 +56,13 @@ A more detailed and implementation-specific version of the above follows.
 ### Other remarks
 
 * Presence subscriptions towards linked peers should automatically - to the extent possible/feasible - go both ways. We should therefore probably try to use pre-approval, automatic presence subscriptions, and perhaps also other mechanisms, to try to make sure that users have presence subscriptions both from and to trusted peers.
+
+## Design: Presence
+
+The table below shows what to do depending on if a peer is Present (To/From) or Not Present (From/None). These states could only be updated through a roster push.
+
+<table>
+<tr><th></th><th>1. Unknown</th><th>2. Unlinked</th><th>3. Linked</th><th>4. Ignored</th></tr>
+<tr><td>Present (To/From)</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+<tr><td>Not Present (From/None)</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+</table>
